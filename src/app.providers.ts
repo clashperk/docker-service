@@ -47,7 +47,9 @@ export class ElasticContainerRegistryModule {}
 const MongoDbProvider: Provider = {
   provide: Tokens.MONGODB,
   useFactory: async (configService: ConfigService): Promise<Db> => {
-    const client = await MongoClient.connect(configService.getOrThrow('MONGODB_URL'));
+    const client = await MongoClient.connect(configService.getOrThrow('MONGODB_URL'), {
+      appName: 'docker_service',
+    });
     return client.db(configService.getOrThrow('MONGODB_DB_NAME'));
   },
   inject: [ConfigService],
