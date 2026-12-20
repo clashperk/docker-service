@@ -32,7 +32,6 @@ export const envKeys = [
   'IMAGE_GEN_API_BASE_URL',
 
   'MONGODB_URL',
-  'GLOBAL_MONGODB_URL',
 
   'CLICKHOUSE_PASSWORD',
   'CLICKHOUSE_USER',
